@@ -1,0 +1,40 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" href="#"><img src="images/favicon.png" alt="" width="30" height="30" class="d-inline-block align-text-top">Navbar</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item">
+          <a class="nav-link" href="#">Features</a>
+        </li>
+    </ul>
+    <form class="form-inline my-2 my-lg-0">
+      
+          <% if (!auth) { %>
+            <button
+              class="nav-item btn btn btn-primary me-2 mr-sm-2"
+              style="color: #fff;"
+              data-toggle="modal"
+              data-target="#staticBackdrop1"
+            >
+              Login
+            </button>
+            <button
+              style="color: #fff;"
+              class="nav-item btn btn-outline-primary my-2 my-sm-0"
+              data-toggle="modal"
+              data-target="#staticBackdrop2"
+            >
+              Register
+            </button>
+          <% } else{ %>
+            <p style="color: #fff;" class="nav-link"><%= user.displayname %></p>
+            <p style="color: #fff;" class="nav-link"><%= user.username %></p>
+            <p style="color: #fff;" class="nav-link"><%= user.password %></p>
+            <a style="color: #fff;" class="nav-link" href="/user/logout">Log Out</a>
+          <% } %>
+    </form>
+  </div>
+</nav>
